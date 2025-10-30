@@ -1,9 +1,9 @@
 # Motivation
 Our waypoint calculation relies on many assumptions about our camera and planes orientation. We assume that our camera is perfectly aligned to face straight downward, and we assume that pixel offsets translate cleanly into real life offsets. 
 
-This assumption is not observed in the real world. Our camera is unlikely to be perfectly aligned, and each camera will have its own intrinsic geometry (think focal length, lens distortion).
+This assumption is not observed in the real world. Our camera is unlikely to be perfectly aligned, and each camera will have its own intrinsic geometry (think focal length, lens distortion). 
 
-If we ignore all of that, then “the object is 20 pixels to the right of center” does not actually mean “the object is 1 meter east of center.” It’ll be biased and this bias can be significant.
+If we ignore all of that, then “the object is 20 pixels to the right of center” does not actually mean “the object is 1 meter east of center.” It’ll be biased and this bias can be significant. 
 
 To address this, we require some sort of calibration. We must account for the cameras intrinsics.
 
@@ -32,3 +32,4 @@ Now when our model/program says “the target's center is at pixel (u, v),” we
 We:
 subtract the calibrated center (u0, v0),
 scale by fx / fy.
+UNFINISHED
