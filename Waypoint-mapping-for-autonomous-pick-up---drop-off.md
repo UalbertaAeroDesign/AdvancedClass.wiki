@@ -21,14 +21,19 @@ ex: 1280×720 image,
 u = x coordinate in pixels, increasing to the right
 v = y coordinate in pixels, increasing downward.
 
-(u0, v0) is the pixel position of the middle point in the image. This will be the reference point to which we will compare (u, v) in order to determine objects offset.
+(u0, v0) is the pixel position of the middle point in the image, after calibration. This will be the reference point to which we will compare (u, v) in order to determine objects offset. 
 ex: 1280x720 image,
 u0 = 640
 v0 = 360
 (Note that it is unlikely that our lens will be perfectly centered pointing down. So these values might be slightly off, we can do some calibration to correct them, such as using an April tag)
 
-Camera intrinsics (pinhole model):
+Camera intrinsics:
 Focal length in pixels: fx, fy.
-These come from camera calibration. fx = F * (px_per_mm_x), etc.
-Vehicle local ground frame: let's call it NED (North-East-Down), because that's what ArduPilot uses internally for local offsets and also in MAVLink position target messages like SET_POSITION_TARGET_LOCAL_NED. ArduPilot can accept target positions in both local NED and in global lat/lon via SET_POSITION_TARGET_GLOBAL_INT.
+These come from camera calibration. (See page on pre flight camera calibration)
+
+(dx, dy) will be defined as the real world offset of our object relative to (u0, v0). **We will require some sort of translation algorithm for this. **
+
+
+### Pixel to ground offset math
+
 
